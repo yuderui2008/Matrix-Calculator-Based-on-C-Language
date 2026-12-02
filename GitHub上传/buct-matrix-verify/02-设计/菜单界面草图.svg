@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 680" width="780" height="680" font-family="Microsoft YaHei, SimHei, sans-serif">
+  <defs>
+    <marker id="lead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7A8798"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="780" height="680" fill="#FFFFFF"/>
+
+  <!-- 窗口外框 -->
+  <rect x="40" y="56" width="420" height="535" rx="8" fill="#FBFCFE" stroke="#35507A" stroke-width="1.6"/>
+  <path d="M40,88 L460,88" stroke="#35507A" stroke-width="1.2"/>
+  <circle cx="58" cy="72" r="4" fill="#C9D2DC"/>
+  <circle cx="72" cy="72" r="4" fill="#C9D2DC"/>
+  <circle cx="86" cy="72" r="4" fill="#C9D2DC"/>
+  <text x="104" y="77" font-size="12" fill="#5A5A5A">matrix.exe</text>
+
+  <!-- 终端内容 -->
+  <g font-family="Consolas, Courier New, monospace" font-size="13" fill="#1A1A1A">
+    <text x="60" y="116">================================</text>
+    <text x="60" y="140">      矩阵运算验证系统  v0.1</text>
+    <text x="60" y="164">================================</text>
+    <text x="60" y="196">   1. 矩阵加法</text>
+    <text x="60" y="220">   2. 矩阵减法</text>
+    <text x="60" y="244">   3. 矩阵乘法</text>
+    <text x="60" y="268">   4. 矩阵转置</text>
+    <text x="60" y="292">   0. 退出</text>
+    <text x="60" y="316">--------------------------------</text>
+    <text x="60" y="348">请选择（0-4）：4</text>
+    <text x="60" y="388">请输入矩阵阶数（2-10）：2</text>
+    <text x="60" y="428">请输入矩阵 A（共 2 行，每行 2 个整数）：</text>
+    <text x="60" y="452">  A 第 1 行：1 2</text>
+    <text x="60" y="476">  A 第 2 行：3 4</text>
+    <text x="60" y="516">A^T =</text>
+    <text x="60" y="540">         1     3</text>
+    <text x="60" y="564">         2     4</text>
+  </g>
+
+  <!-- 标注 -->
+  <g stroke="#7A8798" stroke-width="1.1" fill="none" marker-end="url(#lead)">
+    <line x1="470" y1="96" x2="524" y2="96"/>
+    <line x1="470" y1="244" x2="524" y2="244"/>
+    <line x1="470" y1="348" x2="524" y2="348"/>
+    <line x1="470" y1="452" x2="524" y2="452"/>
+    <line x1="470" y1="516" x2="524" y2="516"/>
+  </g>
+
+  <g font-size="12.5" fill="#1A1A1A">
+    <text x="530" y="92">① 标题与版本号</text>
+    <text x="530" y="110" font-size="11" fill="#5A5A5A">版本号随迭代更新</text>
+
+    <text x="530" y="232">② 功能选项</text>
+    <text x="530" y="250" font-size="11" fill="#5A5A5A">1/2/3/4 为功能，0 为退出；</text>
+    <text x="530" y="266" font-size="11" fill="#5A5A5A">退出用 0 不用 5，越界更易发现</text>
+
+    <text x="530" y="336">③ 输入提示</text>
+    <text x="530" y="354" font-size="11" fill="#5A5A5A">提示语里直接写出合法范围</text>
+    <text x="530" y="370" font-size="11" fill="#5A5A5A">（0-4、2-10）</text>
+
+    <text x="530" y="444">④ 逐行输入</text>
+    <text x="530" y="462" font-size="11" fill="#5A5A5A">每行前带“A 第 i 行：”，</text>
+    <text x="530" y="478" font-size="11" fill="#5A5A5A">输错只重输该行</text>
+
+    <text x="530" y="524">⑤ 结果区</text>
+    <text x="530" y="542" font-size="11" fill="#5A5A5A">矩阵名单独一行，</text>
+    <text x="530" y="558" font-size="11" fill="#5A5A5A">元素右对齐 6 位，转置记作 A^T</text>
+  </g>
+
+  <!-- 错误提示示意 -->
+  <rect x="40" y="606" width="420" height="46" rx="6" fill="#FDF3F1" stroke="#B0463C" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="60" y="626" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#B0463C">输入有误，请输入 0 到 4 之间的数字。</text>
+  <text x="60" y="644" font-family="Microsoft YaHei, sans-serif" font-size="11" fill="#7A4A44">非法输入时显示此句，随后重新显示菜单</text>
+
+  <text x="390" y="26" font-size="12" fill="#5A5A5A" text-anchor="middle">图 2　菜单界面示意图（v0.1 实际运行效果）</text>
+</svg>

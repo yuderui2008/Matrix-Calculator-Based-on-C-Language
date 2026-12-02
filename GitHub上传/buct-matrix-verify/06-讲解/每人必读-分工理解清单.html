@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 周 · 每个人必须了解什么</title>
+<style>
+:root{
+  --bg:#F6F8FB;
+  --panel:#FFFFFF;
+  --ink:#1B2431;
+  --ink-2:#4A5568;
+  --ink-3:#7A8798;
+  --line:#DFE6EF;
+  --brand:#1A3D6D;
+  --brand-2:#2F6FD0;
+  --soft:#EDF3FB;
+  --ok:#2E7D5B;
+  --ok-soft:#E9F5EF;
+  --warn:#B0463C;
+  --warn-soft:#FBEEEC;
+  --amber:#8A6116;
+  --amber-soft:#FDF4E3;
+  --code-bg:#F4F7FB;
+  --mono:"Consolas","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:15.5px;line-height:1.85;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px 90px}
+
+header.hero{
+  background:linear-gradient(160deg,#1A3D6D 0%,#2F6FD0 100%);
+  color:#fff;padding:52px 0 44px;
+}
+header.hero .wrap{padding-bottom:0}
+.hero .kicker{font-size:13px;letter-spacing:2px;opacity:.82}
+.hero h1{font-size:30px;margin:12px 0 10px;line-height:1.35;font-weight:700}
+.hero p{margin:0;font-size:15px;opacity:.92;max-width:760px}
+.hero .meta{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
+.hero .meta span{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+  padding:5px 12px;border-radius:999px;font-size:13px;
+}
+
+nav.toc{
+  position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);
+  border-bottom:1px solid var(--line);
+}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 22px}
+nav.toc a{
+  color:var(--ink-2);text-decoration:none;font-size:13.5px;white-space:nowrap;
+  padding:6px 12px;border-radius:8px;
+}
+nav.toc a:hover{background:var(--soft);color:var(--brand)}
+
+section{margin-top:50px}
+h2{font-size:22.5px;color:var(--brand);margin:0 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;
+  font-size:14px;flex:none;
+}
+h2 .who{font-size:13px;font-weight:400;color:var(--ink-3);background:var(--soft);padding:2px 10px;border-radius:999px}
+h3{font-size:17px;margin:28px 0 8px;color:var(--ink);padding-left:11px;border-left:4px solid var(--brand-2)}
+h4{font-size:15px;margin:18px 0 6px;color:var(--ink-2)}
+.lead{color:var(--ink-2);margin:0 0 16px;font-size:15px}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:6px 0}
+strong{color:var(--ink)}
+em{font-style:normal;background:linear-gradient(transparent 62%,#FDE9A8 62%);padding:0 2px}
+a{color:var(--brand-2)}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+.card.tight{padding:14px 18px}
+.card-t{font-size:15px;font-weight:700;color:var(--brand);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+
+.person{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:0;margin:22px 0;overflow:hidden;
+}
+.person > .phead{
+  display:flex;align-items:center;gap:12px;padding:16px 22px;
+  border-bottom:1px solid var(--line);background:linear-gradient(180deg,#FAFCFF,#F2F6FC);
+}
+.person .avatar{
+  width:38px;height:38px;border-radius:11px;background:var(--brand);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex:none;
+}
+.person .pname{font-size:17px;font-weight:700}
+.person .prole{font-size:13px;color:var(--ink-3);margin-top:1px}
+.person .pbody{padding:6px 22px 22px}
+
+.tag{
+  display:inline-block;font-size:12.5px;padding:2px 9px;border-radius:6px;
+  background:var(--soft);color:var(--brand);margin:0 4px 4px 0;
+}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.amber{background:var(--amber-soft);color:var(--amber)}
+
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:#F2F6FC;color:var(--brand);font-weight:700;font-size:14px}
+tbody tr:nth-child(even){background:#FAFCFE}
+td.c{text-align:center;width:44px}
+
+pre{
+  background:var(--code-bg);border:1px solid var(--line);border-radius:10px;
+  padding:14px 16px;overflow-x:auto;font-family:var(--mono);
+  font-size:13.5px;line-height:1.65;margin:12px 0;color:#1F2A38;
+}
+code{font-family:var(--mono);font-size:.92em;background:var(--code-bg);padding:1px 5px;border-radius:4px;border:1px solid #E7EDF5}
+pre code{background:none;border:none;padding:0;font-size:inherit}
+.k{color:#8B2E6B;font-weight:600}
+.c1{color:#6B7A8D}
+
+.note{
+  border-left:4px solid var(--brand-2);background:var(--soft);
+  padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:14.5px;color:var(--ink-2);
+}
+.note b{color:var(--brand)}
+.danger{border-left-color:var(--warn);background:var(--warn-soft)}
+.danger b{color:var(--warn)}
+.good{border-left-color:var(--ok);background:var(--ok-soft)}
+.good b{color:var(--ok)}
+
+details{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:10px 16px;margin:10px 0;
+}
+details[open]{background:#FBFDFF}
+summary{cursor:pointer;font-weight:600;color:var(--brand);font-size:14.5px;outline:none}
+summary::marker{color:var(--brand-2)}
+details .ans{margin-top:10px;color:var(--ink-2);font-size:14.5px;border-top:1px dashed var(--line);padding-top:10px}
+
+.check{list-style:none;padding-left:0;margin:10px 0}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed #EDF1F7}
+.check li:last-child{border-bottom:none}
+.check input{margin-top:7px;width:15px;height:15px;flex:none;accent-color:var(--brand-2)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){
+  .two{grid-template-columns:1fr}
+  .hero h1{font-size:24px}
+  body{font-size:15px}
+  .person .pbody{padding:4px 16px 18px}
+}
+
+.footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink-3);font-size:13.5px;text-align:center}
+
+@media print{
+  nav.toc{display:none}
+  body{background:#fff}
+  .person,.card,details{break-inside:avoid}
+  header.hero{background:#1A3D6D !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">北邮 2026 雏雁计划 · 矩阵运算验证系统</div>
+    <h1>第 1 周：每个人必须了解什么</h1>
+    <p>这一周四个人交的东西不一样，但必须“互相看得懂”。这份清单说明每件事的验收标准：谁要理解哪些概念、要能指着文件讲出哪几句话、哪些地方最容易搞错。</p>
+    <div class="meta">
+      <span>周期 2026.11.30 — 12.06</span>
+      <span>四人分工</span>
+      <span>读完请在第 5 节签字</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#s0">0 四人都要懂</a>
+    <a href="#s1">1 于德睿</a>
+    <a href="#s2">2 魏子旭</a>
+    <a href="#s3">3 高铭竣</a>
+    <a href="#s4">4 赵祎晨</a>
+    <a href="#s6">5 周五互讲怎么查</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ 0 ============ -->
+<section id="s0">
+  <h2><span class="num">0</span>先说四件四个人都得懂的事</h2>
+  <p class="lead">这四条不懂，后面各干各的就会脱节。看一遍只要五分钟。</p>
+
+  <h3>1. 这个项目到底做什么</h3>
+  <p>一句话：<strong>用 C 语言写一个不用装、不用联网的小程序，输入矩阵，算加、减、乘、转置，并且能告诉你“这个矩阵可不可逆、秩是多少、行列式是多少”。</strong></p>
+  <p>和 MATLAB、NumPy 的区别不在“算得准不准”，而在<strong>“会不会解释”</strong>——它们只给结果，我们要给过程。这就是这个项目存在的理由，答辩时一定会被问。</p>
+
+  <h3>2. 阶数必须跟着变量走，不许写死</h3>
+  <p>程序里有一个变量 <code>n</code>，代表矩阵是几阶。用户输 2，它就是 2；输 10，它就是 10。<strong>所有循环的边界都写 <code>n</code>，不许出现 <code>3</code>、<code>4</code> 这种数字。</strong></p>
+  <pre><code><span class="c1">// 对的：跟着 n 走</span>
+<span class="k">for</span> (i = 0; i &lt; n; i++)
+    <span class="k">for</span> (j = 0; j &lt; n; j++)
+        c[i][j] = a[i][j] + b[i][j];
+
+<span class="c1">// 错的：只支持 3 阶，用户输 4 阶就崩</span>
+<span class="k">for</span> (i = 0; i &lt; 3; i++) ...</code></pre>
+  <div class="note danger"><b>为什么强调这条：</b>申请书里明确写了“不做 2 阶、3 阶、4 阶分开写的旧方案”。一旦有人图快写死数字，后面加 10 阶要全部重写，等于返工。</div>
+
+  <h3>3. 先有标准答案，才有程序</h3>
+  <p>测试的做法叫<strong>对拍</strong>：先在纸上（或用 Python 核对）算出正确答案，等程序做出来，跑一遍，两边一比。</p>
+  <table>
+    <thead><tr><th>做法</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td>先手算答案 → 再跑程序 → 比对</td><td><strong>能发现问题</strong>，这才叫测试</td></tr>
+      <tr><td>先跑程序 → 把输出抄成“标准答案”</td><td>表永远全对，<strong>等于自己批自己卷子</strong>，白测</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4. 输入一律用 fgets，不用 scanf("%d")</h3>
+  <p>这是本项目的技术底线，四个人都要知道为什么：</p>
+  <pre><code><span class="c1">// 用户手滑输入了 abc</span>
+<span class="k">int</span> x;
+scanf(<span class="c1">"%d"</span>, &amp;x);   <span class="c1">// 读失败，abc 还留在缓冲区里</span>
+                     <span class="c1">// 下一次还读到 abc，又失败 → 无限循环，程序卡死</span>
+
+<span class="c1">// 本项目用的写法</span>
+<span class="k">char</span> buf[512];
+fgets(buf, <span class="k">sizeof</span> buf, stdin);   <span class="c1">// 整行读走，缓冲区清空</span>
+<span class="c1">// 再用 strtol 判断这一行到底是不是数字</span></code></pre>
+  <p>一句话记法：<strong>scanf 会把错误输入留在原地反复踩，fgets 会一次拿走整行。</strong></p>
+
+  <div class="note good"><b>这一周的性质：</b>所有工作都围绕“让人相信程序算得对”展开——代码负责算、用例负责证明算得对、图负责说清算的流程、异常清单负责说清算错了会怎样。四块缺一块，答辩时都会被问住。</div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2><span class="num">1</span>于德睿<span class="who">统筹 + 编码</span></h2>
+  <p class="lead">你是唯一要写代码的人，所以你要理解的不只是“怎么用”，而是“每一行为什么这么写”。答辩时老师问代码，只能你答。</p>
+
+  <div class="person">
+    <div class="phead">
+      <div class="avatar">于</div>
+      <div>
+        <div class="pname">本周产出</div>
+        <div class="prole">仓库目录结构 · 需求规格 v1 · main.c 菜单框架 · 第 1 期周报</div>
+      </div>
+    </div>
+    <div class="pbody">
+
+      <h3>你必须理解的 6 个概念</h3>
+
+      <h4>① 主循环 + switch 分派</h4>
+      <p>整个程序就是一个“转圈”：显示菜单 → 读选择 → 按选择跳去做事 → 做完回到菜单。<code>for(;;)</code> 就是“一直转”，<code>switch</code> 是“按号码分岔”，<code>break</code> 只是跳出 switch，<code>return 0</code> 才是真的退出程序。</p>
+      <pre><code><span class="k">for</span> (;;) {
+    show_menu();
+    st = read_int_line(&amp;choice);
+    <span class="k">switch</span> (choice) {
+        <span class="k">case</span> 1: run_add(); <span class="k">break</span>;   <span class="c1">// 加完回到循环开头</span>
+        <span class="k">case</span> 0: <span class="k">return</span> 0;           <span class="c1">// 真正退出</span>
+        <span class="k">default</span>: <span class="c1">/* 提示输错，再转一圈 */</span>
+    }
+}</code></pre>
+
+      <h4>② 数组当参数，会“退化成指针”</h4>
+      <p><code>typedef int Matrix[MAX_N][MAX_N];</code> 让 <code>Matrix</code> 成了一个类型名。<code>print_matrix(Matrix m, ...)</code> 实际收到的是 <code>int (*)[10]</code>（指向「10 个 int 的数组」的指针）。</p>
+      <p>含义只有一句：<strong>传的是地址，不是拷贝</strong>，所以函数里改了 <code>m[i][j]</code>，外面的数组真的会变。也正因为第二维必须知道长度，才用固定上界 <code>MAX_N</code>，而不是变长数组。</p>
+
+      <h4>③ 为什么用 <code>int *n</code> 而不是 <code>int n</code></h4>
+      <p>C 语言的函数参数是“值传递”，传 <code>int n</code> 进去，函数里改了，外面还是老值。要让它把结果带出来，只能传地址：<code>input_order(&amp;n)</code>，里面写 <code>*n = ...</code>。</p>
+      <div class="note"><b>一句话：</b>要带一个值出来就传指针，要带一堆值出来就传数组。</div>
+
+      <h4>④ 阶数 n 是全程唯一的“规模参数”</h4>
+      <p>读阶数 → <code>input_order(&amp;n)</code>；读矩阵 → <code>input_matrix(a, n, "A")</code>；打印 → <code>print_matrix(a, n, "A")</code>；将来算 → <code>add(a, b, c, n)</code>。<strong>n 从最外层一路传到最内层循环</strong>，中间任何一环丢了它，就会出现“算了 10 阶但只打印 2 阶”这种错。</p>
+
+      <h4>⑤ 一行到底合不合法，靠 parse_int_row 卡死</h4>
+      <p>它要求<strong>恰好 n 个整数</strong>：少一个 → 返回 0；多一个 → 返回 0；中间夹字母 → 返回 0。这样 2 阶时输入 <code>1 2 3</code> 会被拒绝重输，<strong>3 不会被当成下一行的第一个数</strong>。这是“不串行”的关键。</p>
+
+      <h4>⑥ 两个坑：缓冲区残留 与 数组越界</h4>
+      <table>
+        <thead><tr><th>坑</th><th>怎么发生的</th><th>本代码怎么防</th></tr></thead>
+        <tbody>
+          <tr><td>缓冲区残留</td><td>一行太长没读完，剩下的字符被下一轮读走，出现“跳行”“乱跳”</td><td><code>read_line</code> 里发现没有换行符，就用 <code>getchar()</code> 把剩余字符吃掉</td></tr>
+          <tr><td>数组越界</td><td>用户输 11 阶，循环写到 <code>[10]</code>，越过数组上界</td><td><code>input_order</code> 卡死 2—10，越界根本进不来</td></tr>
+        </tbody>
+      </table>
+
+      <h3>你要能指着代码讲出的 3 句话</h3>
+      <details>
+        <summary>问：为什么主循环写 for(;;) 而不是 while(1)？</summary>
+        <div class="ans">两者等价，都是“条件恒真”。选 <code>for(;;)</code> 是因为它只有循环头、没有循环体条件，读起来更明确“这是无限循环”，也让编译器不会报“条件恒为真”的警告。退出全靠内部 <code>return</code> 或 <code>break</code>。</div>
+      </details>
+      <details>
+        <summary>问：print_matrix 的参数为什么写 Matrix m，不写 int m[][10]？</summary>
+        <div class="ans">因为 <code>Matrix</code> 是 <code>int[10][10]</code> 的别名，两种写法在编译器眼里完全一样（都是 <code>int (*)[10]</code>）。用别名是为了让函数签名读起来是“一个矩阵”，而不是一串方括号。</div>
+      </details>
+      <details>
+        <summary>问：这个版本到底做完了什么？</summary>
+        <div class="ans">本版本范围是输入侧与框架层：阶数读取与校验、矩阵逐行读入与个数校验、非法输入不进死循环、任意时刻能回主菜单。<code>run_add / run_sub / run_mul</code> 三个函数已按统一接口预留，内部实现随 v0.2 版本填充，界面与校验部分不再改动。</div>
+      </details>
+
+      <h3>你最容易犯的错</h3>
+      <ul>
+        <li><strong>下周写算法时手一抖写死 3</strong>：<code>for (i = 0; i &lt; 3; i++)</code>。写完搜一遍源码里有没有裸数字。</li>
+        <li><strong>结果矩阵 <code>c</code> 忘了初始化</strong>：加法要 <code>c[i][j] = 0</code> 再累加，乘法必须每个元素先清零，否则会带上垃圾值。</li>
+        <li><strong>printf 后忘了 <code>fflush(stdout)</code></strong>：某些环境下提示语不显示，用户对着黑屏发呆。本代码在每个 <code>printf</code> 提示后都加了。</li>
+        <li><strong>scanf 和 fgets 混用</strong>：只要有一处用了 <code>scanf("%d")</code>，前面所有防护都白做。</li>
+      </ul>
+
+      <h3>验收时我会查你</h3>
+      <ul class="check">
+        <li><input type="checkbox"><span>能不看书说出 <code>main</code> → <code>run_binary</code> → <code>input_matrix</code> → <code>parse_int_row</code> 的调用关系</span></li>
+        <li><input type="checkbox"><span>能解释 <code>int *n</code> 为什么必须是指针</span></li>
+        <li><input type="checkbox"><span>能在代码里指出哪三行是防“缓冲区残留”的</span></li>
+        <li><input type="checkbox"><span>能说清本版本的范围边界，不夸大</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2><span class="num">2</span>魏子旭<span class="who">测试裁判</span></h2>
+  <p class="lead">你不写代码，但你的表决定了“程序算得对不对”由谁说了算。你要理解的核心只有一件事：怎样才算一个合格的测试用例。</p>
+
+  <div class="person">
+    <div class="phead">
+      <div class="avatar">魏</div>
+      <div>
+        <div class="pname">本周产出</div>
+        <div class="prole">测试用例台账（30 组）· 30 组按周分解 · 首批 8 组标准答案</div>
+      </div>
+    </div>
+    <div class="pbody">
+
+      <h3>你必须理解的 5 个概念</h3>
+
+      <h4>① 什么叫“对拍”</h4>
+      <p>用两个独立来源算同一道题，结果一致才可信。我们这里的两个来源是：<strong>人手算（或 Python 核对）</strong> vs <strong>我们自己的程序</strong>。两个来源必须互相独立，否则没有意义。</p>
+
+      <h4>② 一组用例必须包含四样东西</h4>
+      <table>
+        <thead><tr><th>要素</th><th>含义</th><th>缺了会怎样</th></tr></thead>
+        <tbody>
+          <tr><td>输入</td><td>几阶、A 是什么、B 是什么，<strong>写全</strong></td><td>出错时没法复现</td></tr>
+          <tr><td>预期结果</td><td>你手算出来的答案</td><td>没有判据</td></tr>
+          <tr><td>实际结果</td><td>程序跑出来的</td><td>没法比对</td></tr>
+          <tr><td>结论</td><td>一致 / 不一致</td><td>等于没测</td></tr>
+        </tbody>
+      </table>
+
+      <h4>③ 用例要“挑着选”，不是随便凑 30 组</h4>
+      <p>选用例的两个基本思路：</p>
+      <ul>
+        <li><strong>边界值</strong>：最小 2 阶、最大 10 阶，这两头最容易崩（循环次数最少和最多）。</li>
+        <li><strong>等价类</strong>：正数、负数、零、全零矩阵、单位矩阵、结果会出现负数的减法——每一类挑一两个代表，不必每个都测。</li>
+      </ul>
+
+      <h4>④ 乘法为什么必须重点测</h4>
+      <p>因为乘法是<strong>行乘列</strong>，一个元素要把一整行和一整列乘加：<code>c[i][j] = Σ a[i][k]·b[k][j]</code>。它比加减多一层循环，也最容易把下标写反（写成 <code>a[j][k]·b[k][i]</code> 就全错）。加减错了通常只错一个位置，乘法错了往往整片错。</p>
+      <pre><code><span class="c1">// 2 阶乘法的四个元素，手算时按这个顺序，别乱</span>
+左上 = 1×5 + 2×7 = 19      右上 = 1×6 + 2×8 = 22
+左下 = 3×5 + 4×7 = 43      右下 = 3×6 + 4×8 = 50
+
+A = [1 2]   B = [5 6]   A×B = [19 22]
+    [3 4]       [7 8]         [43 50]</code></pre>
+
+      <h4>⑤ 结论只有两种，不许写“差不多”</h4>
+      <p>一致就是一致，不一致就是不一致。<strong>“不一致”必须记录：输入是什么、期望什么、实际什么。</strong>这条记录就是下周改代码的工单。</p>
+
+      <h3>你要能讲出的 3 句话</h3>
+      <details>
+        <summary>问：30 组是怎么分的？为什么这么分？</summary>
+        <div class="ans">加法 10 组、减法 10 组、乘法 10 组。每组都覆盖从 2 阶到 10 阶的不同规模，其中特意包含全零矩阵、单位矩阵、全负数、结果为负的减法。分法依据是“边界值 + 等价类”：小阶和大阶各占几组看边界，正负零三类各占几组看覆盖。</div>
+      </details>
+      <details>
+        <summary>问：为什么不能直接拿程序的输出当标准答案？</summary>
+        <div class="ans">因为那样表永远全对——程序错在哪，答案就错在哪，两边自然一致。测试的意义是引入一个独立的、可信的来源（手算或 NumPy），用它来审判程序。</div>
+      </details>
+      <details>
+        <summary>问：一组用例跑出来不一致，你怎么办？</summary>
+        <div class="ans">先在表里把“实际结果”和“不一致”如实填上，然后把这一组的完整输入抄成一段可复制的文本，附在备注里，交给写代码的人。不自己改程序，也不改标准答案——除非能证明是自己手算错了。</div>
+      </details>
+
+      <h3>你最容易犯的错</h3>
+      <ul>
+        <li><strong>只测 2 阶</strong>：2 阶全对不代表 10 阶对，循环边界只在最大规模上暴露。</li>
+        <li><strong>输入没写全</strong>：只写“两个 2 阶矩阵”，下周根本没法复现。</li>
+        <li><strong>乘法没核对就填</strong>：手算乘法错一次，后面所有比对结论全部作废。</li>
+      </ul>
+
+      <h3>验收时我会查你</h3>
+      <ul class="check">
+        <li><input type="checkbox"><span>台账里每组都有完整输入，能照着重新敲一遍</span></li>
+        <li><input type="checkbox"><span>乘法那几组标准答案用 NumPy 或计算器独立核对过一次</span></li>
+        <li><input type="checkbox"><span>能说清“边界值”和“等价类”各是什么，并指到表里对应的行</span></li>
+        <li><input type="checkbox"><span>30 组已经拆到具体周次，1 月底能收口</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2><span class="num">3</span>高铭竣<span class="who">图纸</span></h2>
+  <p class="lead">你画的两张图不是“配图”，是施工图。写代码的人照着它写，出了问题也照它查。所以图必须和代码对得上。</p>
+
+  <div class="person">
+    <div class="phead">
+      <div class="avatar">高</div>
+      <div>
+        <div class="pname">本周产出</div>
+        <div class="prole">整体流程图 · 菜单界面草图</div>
+      </div>
+    </div>
+    <div class="pbody">
+
+      <h3>你必须理解的 4 个概念</h3>
+
+      <h4>① 流程图的三种框，别混用</h4>
+      <table>
+        <thead><tr><th>形状</th><th>含义</th><th>本图里对应</th></tr></thead>
+        <tbody>
+          <tr><td>圆角矩形 / 椭圆</td><td>开始、结束</td><td>程序启动、按 0 退出</td></tr>
+          <tr><td>矩形</td><td>做一件事（处理）</td><td>显示菜单、读入矩阵、执行运算</td></tr>
+          <tr><td>菱形</td><td>判断，必须有“是 / 否”两条出口</td><td>选择是否为 0、阶数是否合法</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><b>判断框只有一条出来的箭头，就是画错了。</b>判断的意思就是“分两条路走”。</div>
+
+      <h4>② 必须有回退箭头，这是程序不崩的保证</h4>
+      <p>整张图里最关键的是两个往回的箭头：</p>
+      <ul>
+        <li>菜单输错（比如按 9）→ <strong>回到显示菜单</strong></li>
+        <li>阶数不合法（比如输 1 或 11）→ <strong>回到输入阶数</strong></li>
+      </ul>
+      <p>没有这两个箭头，就画成了一条“一路往下走到底”的直线，意味着输错一次程序就结束——这正好是我们不要的行为。</p>
+
+      <h4>③ 图上的每个框，都能在代码里找到对应</h4>
+      <table>
+        <thead><tr><th>图上的框</th><th>代码里的位置</th></tr></thead>
+        <tbody>
+          <tr><td>显示菜单</td><td><code>show_menu()</code></td></tr>
+          <tr><td>读入选择</td><td><code>read_int_line(&amp;choice)</code></td></tr>
+          <tr><td>判断是否退出</td><td><code>case 0: return 0;</code></td></tr>
+          <tr><td>输入阶数 / 判断 2—10</td><td><code>input_order(&amp;n)</code></td></tr>
+          <tr><td>输入矩阵 A / B</td><td><code>input_matrix()</code> 调两次</td></tr>
+          <tr><td>执行运算</td><td><code>run_add / run_sub / run_mul</code>（本周为空）</td></tr>
+        </tbody>
+      </table>
+      <p><strong>能对上，图才有用。</strong>对不上说明图或代码有一个错了，要去问。</p>
+
+      <h4>④ 界面草图要把“字”写准，不只是画格子</h4>
+      <p>草图的价值在于<strong>把提示语先定下来</strong>：菜单标题写什么、选项怎么编号、输错时屏幕上出现哪句话。这些字一旦定了，代码里就是 <code>printf</code> 的原文；不定，写代码的人就得自己编，最后四个人说法不一。</p>
+      <div class="note"><b>一个小约定：</b>退出用 <code>0</code> 而不是 <code>4</code>。因为用户按错时（比如按 9、按错一位）会立刻发现自己越界了，比“按 4 却退不出去”更容易察觉。</div>
+
+      <h3>你要能讲出的 3 句话</h3>
+      <details>
+        <summary>问：为什么判断框后面要绕回去，不能直接往下？</summary>
+        <div class="ans">因为程序主体是一个循环：做完一次运算要回到菜单继续等用户选择，输错了也要回菜单重来。如果一路往下，程序只能执行一次，不符合“可进可退”的要求，也没法连续测多组数据。</div>
+      </details>
+      <details>
+        <summary>问：这张图和你实际画的时候最大的难点在哪？</summary>
+        <div class="ans">是“两个矩阵 A 和 B 都要读，而且要各自校验”。图上不能只画一个“输入矩阵”框，否则看不出 A 出错时是重输 A 而不是回到最开头——这正是代码里 <code>input_matrix</code> 内部那个 <code>for(;;)</code> 在管的事。</div>
+      </details>
+      <details>
+        <summary>问：界面草图为什么要画得这么细？</summary>
+        <div class="ans">因为它是需求的一部分。提示语的措辞直接决定用户看到什么，也决定测试时怎么判断“提示是否正确”。图画细了，赵祎晨写异常清单时就有原文可引用，不用自己猜。</div>
+      </details>
+
+      <h3>你最容易犯的错</h3>
+      <ul>
+        <li><strong>画成一条直线</strong>：没有回退箭头，图就没有表达“循环”。</li>
+        <li><strong>图改了代码没改</strong>：下周加算法后图要跟着更新，别让图和代码变成两回事。</li>
+        <li><strong>只画“输入—计算—输出”三个框</strong>：太粗，等于没画。校验、重输、返回这些才是重点。</li>
+      </ul>
+
+      <h3>验收时我会查你</h3>
+      <ul class="check">
+        <li><input type="checkbox"><span>流程图里两个回退箭头都在，箭头方向正确</span></li>
+        <li><input type="checkbox"><span>能指着图说出每个框对应哪个函数</span></li>
+        <li><input type="checkbox"><span>界面草图上的提示语和程序实际输出一致（逐字对一遍）</span></li>
+        <li><input type="checkbox"><span>两张图能直接插入 Word / PPT，放大不糊</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2><span class="num">4</span>赵祎晨<span class="who">找茬 + 调研</span></h2>
+  <p class="lead">你的角色是“专门让程序出错的人”。你要理解的是：错误有哪几类、每一类程序应该显示哪句原文、以及为什么我们这个工具值得存在。</p>
+
+  <div class="person">
+    <div class="phead">
+      <div class="avatar">赵</div>
+      <div>
+        <div class="pname">本周产出</div>
+        <div class="prole">竞品分析 · 异常输入清单（16 条）</div>
+      </div>
+    </div>
+    <div class="pbody">
+
+      <h3>你必须理解的 5 个概念</h3>
+
+      <h4>① 什么叫“健壮性”</h4>
+      <p>不是“功能正常”，而是<strong>“别人乱来的时候，程序不崩、不卡死、能说清原因”</strong>。一个只在理想输入下能跑的程序，在演示现场被老师随手输个字母就可能挂掉。</p>
+
+      <h4>② 异常分成四类，想清楚分类才不会漏</h4>
+      <table>
+        <thead><tr><th>类别</th><th>典型例子</th><th>程序应有的反应</th></tr></thead>
+        <tbody>
+          <tr><td>范围类</td><td>阶数输 1 或 11</td><td>提示范围，重输，<strong>不崩</strong></td></tr>
+          <tr><td>类型类</td><td>该输数字却输 abc、输 1.5</td><td>提示“必须是整数”，重输，<strong>不卡死</strong></td></tr>
+          <tr><td>数量类</td><td>2 阶只输 3 个数、输 5 个数</td><td>提示“这一行需要 n 个整数”，重输该行</td></tr>
+          <tr><td>文件类</td><td>文件不存在、空文件、格式不对</td><td>提示具体原因，回到菜单，<strong>不闪退</strong></td></tr>
+        </tbody>
+      </table>
+
+      <h4>③ 为什么“输字母”在 C 里特别危险</h4>
+      <p>因为 <code>scanf("%d", &amp;x)</code> 读失败时<strong>不会把字母拿走</strong>，它留在输入缓冲区里；下一轮又读到同一个字母，又失败……循环永远走不完，程序看起来像“卡住了”。</p>
+      <pre><code><span class="c1">// 用户输入 abc，然后用 scanf 读，会发生：</span>
+第 1 轮：scanf 尝试读 abc → 失败，abc 仍在缓冲区
+第 2 轮：scanf 又读到 abc → 又失败
+第 3 轮：…… 无限重复，Ctrl+C 才能停</code></pre>
+      <p>本项目改用 <code>fgets</code> 读整行，这个问题从根上消失。你的清单里第 5 条（菜单输字母）就是用来验证这一点的。</p>
+
+      <h4>④ 提示语必须写“原文”</h4>
+      <p>不能写“程序应当给出合理提示”，要写<strong>屏幕上具体出现哪句话</strong>。因为测试时要判断“提示对不对”，判据必须是可逐字对照的文字。</p>
+      <table>
+        <thead><tr><th>不合格的写法</th><th>合格的写法</th></tr></thead>
+        <tbody>
+          <tr><td>输入非法时给出错误提示</td><td>显示“阶数须为 2-10，请重新输入。”并回到阶数输入</td></tr>
+        </tbody>
+      </table>
+
+      <h4>⑤ 竞品分析的落点不是“列功能”，是“说明我们为什么存在”</h4>
+      <p>MATLAB 算得比我们准得多、快得多，这是事实。<strong>我们的价值不在算力，在解释</strong>：告诉初学者“这个矩阵为什么不可逆、秩是多少、行列式是多少”。写竞品分析时，每一行对比最后都要落到这一句上，否则就变成替别人做广告。</p>
+
+      <h3>你要能讲出的 3 句话</h3>
+      <details>
+        <summary>问：16 条里，哪几条最可能真的让程序崩掉？</summary>
+        <div class="ans">最危险的是“菜单输字母”和“一行超长输入”这两条：前者在 scanf 写法下会死循环，后者会撑爆缓冲区或让残留字符串到下一行。其余多数是“提示不准确”的问题，属于体验缺陷而不是崩溃。</div>
+      </details>
+      <details>
+        <summary>问：为什么异常清单要写“程序应该怎么反应”，而不是只写“可能出什么错”？</summary>
+        <div class="ans">因为清单的用途是驱动测试。只有写出“应该显示哪句话、应该回到哪一步”，才能判断程序行为对不对；只写“可能出错”没法验收，也没法交给写代码的人去改。</div>
+      </details>
+      <details>
+        <summary>问：一句话说清我们和 MATLAB 的区别？</summary>
+        <div class="ans">它给答案，我们给答案加解释。它面向会用的人，我们面向正在学线性代数、需要知道“为什么”的人，而且不用装、不用联网。</div>
+      </details>
+
+      <h3>你最容易犯的错</h3>
+      <ul>
+        <li><strong>写成“输入非法”四个字</strong>：太笼统，测试时没法判断。</li>
+        <li><strong>把异常清单当测试结果</strong>：清单是“应该怎样”，测试记录才是“实际怎样”，两者别混。</li>
+        <li><strong>竞品分析写成功能罗列</strong>：没有结论的对比表，读者看完不知道我们强在哪。</li>
+      </ul>
+
+      <h3>验收时我会查你</h3>
+      <ul class="check">
+        <li><input type="checkbox"><span>16 条里每一条都写了“具体输入 + 应有提示原文 + 回到哪一步”</span></li>
+        <li><input type="checkbox"><span>能解释 scanf 输字母为什么会死循环，以及我们怎么绕开的</span></li>
+        <li><input type="checkbox"><span>竞品对比表最后有明确结论段，指出本项目的定位</span></li>
+        <li><input type="checkbox"><span>清单已按“范围 / 类型 / 数量 / 文件”四类归好，没有漏类</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2><span class="num">5</span>周五怎么互查：每人 10 分钟</h2>
+  <p class="lead">申请书里写了“人人要读懂全部代码”。这周先做第一步：<strong>每个人讲自己的部分，其他人提问。</strong>讲不清的地方，就是下周要补的地方。</p>
+
+  <table>
+    <thead>
+      <tr><th>顺序</th><th>谁</th><th>讲什么（8 分钟）</th><th>其他人问什么（2 分钟）</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="c">1</td><td>于德睿</td><td>打开 <code>main.c</code>，从 <code>main</code> 顺着讲一遍调用链</td><td>“这段删了会怎样？”</td></tr>
+      <tr><td class="c">2</td><td>魏子旭</td><td>打开台账，讲一组用例怎么用、为什么这么选</td><td>“为什么不用 3 阶测？”</td></tr>
+      <tr><td class="c">3</td><td>高铭竣</td><td>打开流程图，指着每个框说对应哪个函数</td><td>“这个箭头为什么往回？”</td></tr>
+      <tr><td class="c">4</td><td>赵祎晨</td><td>打开异常清单，挑三条说程序会怎么反应</td><td>“这条真会让程序崩吗？”</td></tr>
+    </tbody>
+  </table>
+
+  <h3>记录表（打印出来，会上填）</h3>
+  <table>
+    <thead>
+      <tr><th style="width:15%">谁</th><th style="width:22%">讲清楚了吗</th><th style="width:33%">被问住的地方</th><th>下周要补什么</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>于德睿</td><td>□ 清楚　□ 卡住</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>魏子旭</td><td>□ 清楚　□ 卡住</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>高铭竣</td><td>□ 清楚　□ 卡住</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>赵祎晨</td><td>□ 清楚　□ 卡住</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </tbody>
+  </table>
+
+  <h3>读完签字（四人各签一次）</h3>
+  <p>签字的意思不是“我看过了”，而是<strong>“上面第 1 节那四条，加上我自己那一节，我能不看资料讲出来”</strong>。</p>
+  <table>
+    <thead><tr><th style="width:18%">姓名</th><th style="width:34%">签名</th><th>日期</th></tr></thead>
+    <tbody>
+      <tr><td>于德睿</td><td style="height:44px">&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>魏子旭</td><td style="height:44px">&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>高铭竣</td><td style="height:44px">&nbsp;</td><td>&nbsp;</td></tr>
+      <tr><td>赵祎晨</td><td style="height:44px">&nbsp;</td><td>&nbsp;</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note good"><b>这周的工作逻辑：</b>四个人的产出指向同一件事——<strong>让人相信这个程序算得对。</strong>代码负责算，用例负责证明算得对，图负责说清算的流程，异常清单负责说清算错了会怎样。少任何一块，答辩时都会被问住。</div>
+</section>
+
+<div class="footer">
+  雏雁计划 · 矩阵运算验证系统 ｜ 第 1 周（2026.11.30—12.06）｜ 文件位置：<code>桌面\雏雁计划\第一周\每人必读-分工理解清单.html</code>
+</div>
+
+</div>
+</body>
+</html>

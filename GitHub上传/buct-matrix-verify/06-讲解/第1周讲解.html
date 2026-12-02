@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 周讲解 · 雏雁计划矩阵运算验证系统</title>
+<style>
+:root{
+  --bg:#F6F8FB;
+  --panel:#FFFFFF;
+  --ink:#1B2431;
+  --ink-2:#4A5568;
+  --ink-3:#7A8798;
+  --line:#DFE6EF;
+  --brand:#1A3D6D;
+  --brand-2:#2F6FD0;
+  --soft:#EDF3FB;
+  --ok:#2E7D5B;
+  --ok-soft:#E9F5EF;
+  --warn:#B0463C;
+  --warn-soft:#FBEEEC;
+  --code-bg:#F4F7FB;
+  --mono:"Consolas","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:15.5px;line-height:1.85;
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px 90px}
+
+/* 顶部 */
+header.hero{
+  background:linear-gradient(160deg,#1A3D6D 0%,#2F6FD0 100%);
+  color:#fff;padding:54px 0 46px;margin-bottom:0;
+}
+header.hero .wrap{padding-bottom:0}
+.hero .kicker{font-size:13px;letter-spacing:2px;opacity:.82}
+.hero h1{font-size:31px;margin:12px 0 10px;line-height:1.35;font-weight:700}
+.hero p{margin:0;font-size:15px;opacity:.9;max-width:720px}
+.hero .meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.hero .meta span{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+  padding:5px 12px;border-radius:999px;font-size:13px;
+}
+
+/* 导航 */
+nav.toc{
+  position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(6px);
+}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 22px}
+nav.toc a{
+  color:var(--ink-2);text-decoration:none;font-size:13.5px;white-space:nowrap;
+  padding:6px 12px;border-radius:8px;
+}
+nav.toc a:hover{background:var(--soft);color:var(--brand)}
+
+/* 区块 */
+section{margin-top:52px}
+h2{
+  font-size:23px;color:var(--brand);margin:0 0 6px;
+  display:flex;align-items:center;gap:10px;
+}
+h2 .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;
+  font-size:15px;flex:none;
+}
+h3{font-size:17.5px;margin:30px 0 8px;color:var(--ink)}
+h4{font-size:15.5px;margin:20px 0 6px;color:var(--ink)}
+.lead{color:var(--ink-2);margin:0 0 18px;font-size:15px}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:6px 0}
+strong{color:var(--ink)}
+em{font-style:normal;background:linear-gradient(transparent 62%,#FDE9A8 62%);padding:0 2px}
+
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:22px 24px;margin:16px 0;
+  box-shadow:0 1px 2px rgba(20,40,80,.04);
+}
+.grid{display:grid;gap:14px}
+.grid.c2{grid-template-columns:repeat(2,1fr)}
+.grid.c4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){.grid.c2,.grid.c4{grid-template-columns:1fr}}
+
+.tag{
+  display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;
+  background:var(--soft);color:var(--brand-2);margin-bottom:8px;
+}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+
+/* 人物卡 */
+.person{border-left:4px solid var(--brand-2)}
+.person h4{margin:0 0 2px;font-size:16px}
+.person .role{font-size:12.5px;color:var(--ink-3);margin-bottom:8px}
+.person ul{margin:8px 0 0;padding-left:20px;font-size:14.5px}
+
+/* 代码 */
+pre{
+  background:var(--code-bg);border:1px solid var(--line);border-radius:10px;
+  padding:14px 16px;overflow-x:auto;margin:12px 0;
+  font-family:var(--mono);font-size:13.4px;line-height:1.72;color:#22303F;
+}
+code{font-family:var(--mono);font-size:.92em;background:var(--code-bg);
+  padding:1px 5px;border-radius:4px;color:#1F4E79}
+pre code{background:none;padding:0}
+.cm{color:#6A8759}
+.kw{color:#1F4E79;font-weight:600}
+.mark{background:#FFF3C4;border-radius:3px}
+
+/* 注解列表 */
+.notes{counter-reset:n;margin:10px 0 0;padding:0;list-style:none}
+.notes li{
+  counter-increment:n;position:relative;padding-left:34px;margin:9px 0;font-size:14.5px;
+}
+.notes li::before{
+  content:counter(n);position:absolute;left:0;top:2px;
+  width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--brand-2);
+  font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:700;
+}
+
+/* 提示条 */
+.callout{
+  border-radius:10px;padding:14px 18px;margin:16px 0;font-size:14.5px;
+  border-left:4px solid var(--brand-2);background:var(--soft);
+}
+.callout.warn{border-color:var(--warn);background:var(--warn-soft)}
+.callout.ok{border-color:var(--ok);background:var(--ok-soft)}
+.callout b{display:block;margin-bottom:4px}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700}
+tbody tr:nth-child(even){background:#FAFCFE}
+
+/* 折叠 */
+details{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:12px 16px;margin:10px 0;
+}
+details[open]{border-color:#BBD0EC}
+summary{cursor:pointer;font-weight:600;color:var(--brand-2);font-size:15px;outline:none}
+summary::marker{color:var(--brand-2)}
+details>*:not(summary){margin-top:8px}
+
+/* 测验 */
+.quiz{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff;margin:14px 0}
+.quiz .q{font-weight:700;margin-bottom:10px}
+.opt{
+  display:block;width:100%;text-align:left;background:#FAFCFE;border:1px solid var(--line);
+  border-radius:8px;padding:10px 14px;margin:7px 0;font-size:14.5px;cursor:pointer;
+  font-family:inherit;color:var(--ink);transition:.15s;
+}
+.opt:hover{border-color:var(--brand-2);background:var(--soft)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:#1E5C43}
+.opt.wrong{background:var(--warn-soft);border-color:var(--warn);color:#7A2A24}
+.fb{font-size:14px;margin-top:10px;color:var(--ink-2);display:none}
+.fb.show{display:block}
+
+/* 终端演示 */
+.term{
+  background:#1F2937;border-radius:10px;padding:16px 18px;color:#E5E7EB;
+  font-family:var(--mono);font-size:13px;line-height:1.7;min-height:132px;
+  white-space:pre-wrap;
+}
+.term .in{color:#93C5FD}
+.term .err{color:#FCA5A5}
+.term .ok{color:#86EFAC}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+button.act{
+  font-family:inherit;font-size:14px;padding:8px 16px;border-radius:8px;cursor:pointer;
+  border:1px solid var(--brand-2);background:#fff;color:var(--brand-2);transition:.15s;
+}
+button.act:hover{background:var(--brand-2);color:#fff}
+button.act.solid{background:var(--brand-2);color:#fff}
+button.act.solid:hover{background:var(--brand);border-color:var(--brand)}
+
+/* 时间线 */
+.timeline{position:relative;margin:18px 0 6px;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;margin:0 0 18px}
+.tl-item::before{
+  content:"";position:absolute;left:-24px;top:7px;width:10px;height:10px;border-radius:50%;
+  background:#fff;border:2px solid var(--brand-2);
+}
+.tl-item.done::before{background:var(--ok);border-color:var(--ok)}
+.tl-date{font-size:12.5px;color:var(--brand-2);font-weight:700}
+.tl-body{font-size:14.5px;color:var(--ink-2)}
+
+.footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);
+  color:var(--ink-3);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">北京邮电大学 2026 雏雁计划 · 第 1 周（2026.11.30—12.06）</div>
+    <h1>这一周，我们到底在做什么</h1>
+    <p>项目「基于 C 语言的动态矩阵运算验证系统」立项启动第一周的全部内容讲解：为什么先搭壳不写算法、五份产出各是什么、<code style="background:rgba(255,255,255,.18);color:#fff;padding:1px 6px;border-radius:4px">main.c</code> 每一段为什么这么写。</p>
+    <div class="meta">
+      <span>负责人：于德睿</span>
+      <span>指导教师：陈锐</span>
+      <span>团队 4 人</span>
+      <span>阅读约 15 分钟</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#s1">① 一句话讲清</a>
+    <a href="#s2">② 项目是什么</a>
+    <a href="#s3">③ 四个人干啥</a>
+    <a href="#s4">④ 五份产出</a>
+    <a href="#s5">⑤ 代码逐段拆</a>
+    <a href="#s6">⑥ 两个大坑</a>
+    <a href="#s7">⑦ 测试怎么对拍</a>
+    <a href="#s8">⑧ 流程图上认代码</a>
+    <a href="#s9">⑨ 自测四题</a>
+    <a href="#s10">⑩ 下周做什么</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2><span class="num">1</span>一句话讲清这周</h2>
+  <p class="lead">这周不写矩阵运算，只搭壳子。为什么？因为后面两周要靠这个壳子接三样东西，壳子不稳，后面全得返工。</p>
+
+  <div class="callout">
+    <b>打个比方</b>
+    你要开个小饭馆。这周不是炒菜，是<em>租店面、买锅、定菜单、试一下灶能不能打着火</em>。菜是下周才炒的。
+  </div>
+
+  <p>对应到这个项目上：</p>
+  <table>
+    <thead><tr><th style="width:26%">开饭馆</th><th style="width:32%">写程序</th><th>这周做不做</th></tr></thead>
+    <tbody>
+      <tr><td>租店面、配钥匙</td><td>建代码仓库、建目录</td><td>做</td></tr>
+      <tr><td>定菜单、写价目表</td><td>写需求规格：有哪些功能、输入什么、错了怎么提示</td><td>做</td></tr>
+      <tr><td>画厨房动线图</td><td>画流程图：先做什么、后做什么、错了往哪退</td><td>做</td></tr>
+      <tr><td>试灶能不能打着火</td><td>菜单框架：能进能退、输入有校验、但不算数</td><td>做</td></tr>
+      <tr><td>炒菜</td><td>矩阵加法、减法、乘法</td><td><strong>不做</strong>，下周</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout ok">
+    <b>本周唯一的"成果"</b>
+    一个能编译、能运行、能进能退的<strong>空菜单</strong>，加上四份配套的纸（需求、图、用例表、异常清单）。功能是零。
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2><span class="num">2</span>项目是什么，一句话说</h2>
+  <p class="lead">做一个不用装软件、不用联网、能算矩阵加减乘和转置的小工具，并且——把"为什么这么算"讲给初学者听。</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">和 MATLAB、Python 的区别在哪</h3>
+    <p>那两样东西算得又快又全，但<em>不给解释</em>。你输入一个矩阵，它算出行列式是 0，然后就没有然后了。初学者真正困惑的是"为什么是 0"，而不是"0 这个数字"。</p>
+    <p>所以本项目的定位是三个词：<strong>离线、会解释、防崩</strong>。功能只做加减乘转置四项，不贪多。</p>
+  </div>
+
+  <h3>四个人的分工</h3>
+  <div class="grid c4">
+    <div class="card person">
+      <h4>于德睿</h4>
+      <div class="role">计算机学院 · 统筹 + 编码</div>
+      <ul><li>管进度</li><li>写菜单框架</li><li>写核心算法</li></ul>
+    </div>
+    <div class="card person">
+      <h4>魏子旭</h4>
+      <div class="role">信通学院 · 测试裁判</div>
+      <ul><li>手算标准答案</li><li>建用例表</li><li>对拍结果</li></ul>
+    </div>
+    <div class="card person">
+      <h4>高铭竣</h4>
+      <div class="role">电子学院 · 图纸</div>
+      <ul><li>画流程图</li><li>画界面草图</li><li>后面做 PPT 与视频</li></ul>
+    </div>
+    <div class="card person">
+      <h4>赵祎晨</h4>
+      <div class="role">网安学院 · 找茬</div>
+      <ul><li>竞品调研</li><li>列异常输入</li><li>专挑崩溃</li></ul>
+    </div>
+  </div>
+
+  <h3>四个时间节点</h3>
+  <div class="timeline">
+    <div class="tl-item done">
+      <div class="tl-date">2026 年 11 月底（本周）</div>
+      <div class="tl-body">菜单框架搭完 —— 循环可进可退，选项占位可运行。<strong>本周目标</strong></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2027 年 1 月底</div>
+      <div class="tl-body">核心算法做完并验证 —— 30 组用例对拍全过，乱输入不崩</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2027 年 3 月底</div>
+      <div class="tl-body">防崩溃测试 + 3—5 分钟演示视频</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2027 年 4 月</div>
+      <div class="tl-body">结题报告 + 答辩</div>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <b>有个时间差要记住</b>
+    申请书写的是前期 10—11 月，但立项 11 月底才通过，等于前期被压缩了一个多月。所以周报里要<strong>同时写"申请书计划节点"和"实际进展"</strong>，把实际起点留痕。这件事得跟陈锐老师确认一次口径，别到结题才发现对不上。
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2><span class="num">3</span>这周四个人各干什么</h2>
+  <p class="lead">每人的活都很具体，不是"推进开发"这种空话。做完就是一份能拿出来给人看的东西。</p>
+
+  <div class="card">
+    <span class="tag">于德睿</span>
+    <h4>三件事</h4>
+    <ol>
+      <li>建仓库、拉人、把目录建好 —— 一小时</li>
+      <li>写需求规格：菜单五个选项、阶数 2—10、txt 怎么存、错了说什么话</li>
+      <li>写菜单框架 —— 周四必须能跑</li>
+    </ol>
+    <p style="color:var(--ink-2);font-size:14.5px;margin-bottom:0">另外还有：周二开启动会，周三找陈锐老师对齐进度口径。</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">魏子旭</span>
+    <h4>做一张表，手算答案</h4>
+    <p>做 30 组测试用例的表格，然后<strong>亲手算出每组的标准答案</strong>。注意是"亲手算"，不是"跑一遍程序把输出填进去"——那样等于自己批自己卷子。</p>
+    <p style="color:var(--ink-2);font-size:14.5px;margin-bottom:0">30 组拆开：加法 10、减法 10、乘法 10，阶数从 2 排到 10。</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">高铭竣</span>
+    <h4>画两张图</h4>
+    <p>一张流程图（程序先做什么后做什么、错了往哪退），一张菜单界面草图（屏幕上长什么样、每句话怎么写）。</p>
+    <p style="color:var(--ink-2);font-size:14.5px;margin-bottom:0">重点：<strong>两个"退回去"的箭头不能漏</strong>。漏了，照图写出来的程序一输错就崩。</p>
+  </div>
+
+  <div class="card">
+    <span class="tag">赵祎晨</span>
+    <h4>两张表：别人做到哪、我们能怎么被搞崩</h4>
+    <p>竞品分析对比 MATLAB / NumPy / 网页计算器；异常输入清单列 16 条"用户乱来"的情况，每条写清"输什么"和"程序应该显示什么"。</p>
+    <p style="color:var(--ink-2);font-size:14.5px;margin-bottom:0">他这周交的东西，下周就是你代码里要加的检查。</p>
+  </div>
+
+  <div class="callout">
+    <b>四个人的活是怎么串起来的</b>
+    魏子旭定<strong>什么算对</strong>，高铭竣定<strong>怎么做</strong>，赵祎晨定<strong>怎么算错</strong>，你负责<strong>真做出来</strong>。不是四份作业，是同一件事的四个面。
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2><span class="num">4</span>五份产出，各自是干什么用的</h2>
+  <p class="lead">理解这五份东西的关系，比记住它们的名字重要。</p>
+
+  <div class="grid c2">
+    <div class="card">
+      <span class="tag ok">产出 1</span>
+      <h4>需求规格说明</h4>
+      <p><strong>是什么：</strong>一页纸，规定程序"该长什么样"。菜单有哪些选项、阶数允许几到几、错误提示用哪句话。</p>
+      <p><strong>为什么要：</strong>防止写代码时随口改需求，改一次返工一次。写死了以后，验收时对着这页纸打勾就行。</p>
+      <p style="margin-bottom:0"><strong>关键：</strong>定稿后不再改，要改先登记。</p>
+    </div>
+    <div class="card">
+      <span class="tag ok">产出 2</span>
+      <h4>整体流程图</h4>
+      <p><strong>是什么：</strong>一张图，画清"显示菜单 → 读选择 → 判断 → 输入 → 运算 → 输出 → 回菜单"这条路。</p>
+      <p><strong>为什么要：</strong>写代码前先想清楚顺序，尤其想清楚"错了往哪退"。图上一目了然的东西，在代码里可能藏三个 if。</p>
+      <p style="margin-bottom:0"><strong>关键：</strong>回退箭头比前进箭头重要。</p>
+    </div>
+    <div class="card">
+      <span class="tag ok">产出 3</span>
+      <h4>菜单界面草图</h4>
+      <p><strong>是什么：</strong>屏幕长什么样的示意，标清每个选项、每句提示语的位置和用词。</p>
+      <p><strong>为什么要：</strong>提示语一旦定下来就成了"合同"，代码里照着写，测试时照着验。否则同一句错误提示会出现三种写法。</p>
+      <p style="margin-bottom:0"><strong>关键：</strong>提示语里直接写合法范围，比如"请输入阶数（2-10）"。</p>
+    </div>
+    <div class="card">
+      <span class="tag ok">产出 4</span>
+      <h4>测试用例台账</h4>
+      <p><strong>是什么：</strong>一张表，30 行，每行一组输入 + 标准答案 + 程序输出 + 是否一致。</p>
+      <p><strong>为什么要：</strong>这是判断"程序算得对不对"的唯一依据。没有它，程序输出看着顺眼就当真了。</p>
+      <p style="margin-bottom:0"><strong>关键：</strong>先有答案，后有程序。</p>
+    </div>
+    <div class="card" style="grid-column:1/-1">
+      <span class="tag ok">产出 5</span>
+      <h4>菜单框架 main.c</h4>
+      <p><strong>是什么：</strong>能编译能运行的 C 程序。能显示菜单、能读选择、能校验阶数、能读矩阵、能回显，但<strong>不会算</strong>。</p>
+      <p><strong>为什么要：</strong>它是"地基"。下周的加法减法不是从零开始写，而是往这个壳子的指定位置里填三段循环。地基没打好，填进去必然出错。</p>
+      <p style="margin-bottom:0"><strong>关键：</strong>所有输入检查这周就做好，下周只关心算法本身。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2><span class="num">5</span>main.c 逐段拆开讲</h2>
+  <p class="lead">这段代码不到 300 行，分成五块。把每块"为什么这么写"搞懂，下周你自己就能往里填算法。</p>
+
+  <div class="card">
+    <h4 style="margin-top:0">先看函数地图</h4>
+    <svg viewBox="0 0 900 330" style="width:100%;height:auto">
+      <defs>
+        <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#8FA6C4"/>
+        </marker>
+      </defs>
+      <g font-family="Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle">
+        <rect x="330" y="14" width="240" height="46" rx="9" fill="#1A3D6D"/>
+        <text x="450" y="43" fill="#fff" font-weight="600">main（主循环）</text>
+
+        <rect x="40" y="120" width="170" height="46" rx="9" fill="#EDF3FB" stroke="#8FA6C4"/>
+        <text x="125" y="141" fill="#1B2431">show_menu</text>
+        <text x="125" y="157" fill="#7A8798" font-size="11">打印菜单</text>
+
+        <rect x="240" y="120" width="170" height="46" rx="9" fill="#EDF3FB" stroke="#8FA6C4"/>
+        <text x="325" y="141" fill="#1B2431">read_int_line</text>
+        <text x="325" y="157" fill="#7A8798" font-size="11">读一行转整数</text>
+
+        <rect x="440" y="120" width="170" height="46" rx="9" fill="#EDF3FB" stroke="#8FA6C4"/>
+        <text x="525" y="141" fill="#1B2431" font-size="12">run_add/sub/mul/trans</text>
+        <text x="525" y="157" fill="#7A8798" font-size="11">四个运算入口</text>
+
+        <rect x="660" y="120" width="200" height="46" rx="9" fill="#E9F5EF" stroke="#2E7D5B"/>
+        <text x="760" y="141" fill="#1B2431">run_binary / run_trans</text>
+        <text x="760" y="157" fill="#2E7D5B" font-size="11">公共输入流程（本周占位）</text>
+
+        <rect x="240" y="230" width="170" height="46" rx="9" fill="#FFF7E6" stroke="#C9A227"/>
+        <text x="325" y="251" fill="#1B2431">input_order</text>
+        <text x="325" y="267" fill="#8A6D1A" font-size="11">读阶数并校验</text>
+
+        <rect x="440" y="230" width="170" height="46" rx="9" fill="#FFF7E6" stroke="#C9A227"/>
+        <text x="525" y="251" fill="#1B2431">input_matrix</text>
+        <text x="525" y="267" fill="#8A6D1A" font-size="11">逐行读矩阵</text>
+
+        <rect x="660" y="230" width="200" height="46" rx="9" fill="#F4F7FB" stroke="#8FA6C4"/>
+        <text x="760" y="251" fill="#1B2431">read_line + parse_int_row</text>
+        <text x="760" y="267" fill="#7A8798" font-size="11">底层输入</text>
+
+        <g stroke="#8FA6C4" stroke-width="1.5" fill="none" marker-end="url(#a1)">
+          <path d="M380,60 L125,118"/>
+          <path d="M420,60 L325,118"/>
+          <path d="M480,60 L525,118"/>
+          <path d="M520,60 L760,118"/>
+          <path d="M700,166 L560,228"/>
+          <path d="M720,166 L370,228"/>
+          <path d="M560,276 L660,276"/>
+          <path d="M415,230 L460,230"/>
+        </g>
+      </g>
+    </svg>
+    <p style="margin-bottom:0;color:var(--ink-2);font-size:14.5px">看懂这张图就够用了：<strong>main 只做三件事——显示、读选择、分派</strong>。真正的活都推给下面几个函数。任何一块出问题，按图往下找就行。</p>
+  </div>
+
+  <h3>第一块：主循环</h3>
+  <p>整个程序就是一个转不停的圈：显示菜单 → 等你按 → 干活 → 回到显示菜单。这就是"可进可退"。</p>
+<pre><code><span class="kw">int</span> main(<span class="kw">void</span>)
+{
+    <span class="kw">for</span> (;;) {                       <span class="cm">/* 死循环，只有 return 才出去 */</span>
+        <span class="kw">int</span> choice;
+        <span class="kw">int</span> st;
+
+        show_menu();
+        printf(<span style="color:#A31515">"请选择（0-4）："</span>);
+
+        st = read_int_line(&amp;choice);
+        <span class="kw">if</span> (st &lt; 0) { <span class="cm">/* 输入流断了，正常退出 */</span> ... <span class="kw">break</span>; }
+        <span class="kw">if</span> (st == 0) { printf(<span style="color:#A31515">"输入有误…"</span>); <span class="kw">continue</span>; }
+
+        <span class="kw">switch</span> (choice) {
+            <span class="kw">case</span> 1: run_add(); <span class="kw">break</span>;
+            <span class="kw">case</span> 2: run_sub(); <span class="kw">break</span>;
+            <span class="kw">case</span> 3: run_mul(); <span class="kw">break</span>;
+            <span class="kw">case</span> 0: printf(<span style="color:#A31515">"已退出…"</span>); <span class="kw">return</span> 0;
+            <span class="kw">default</span>: printf(<span style="color:#A31515">"输入有误…"</span>); <span class="kw">break</span>;
+        }
+    }
+    <span class="kw">return</span> 0;
+}</code></pre>
+
+  <ol class="notes">
+    <li><code>for (;;)</code> 就是不设条件的死循环。程序不会"跑完就结束"，而是一直等你操作，直到你选 0。</li>
+    <li><code>continue</code> 是"这一轮算了，回到圈头重新显示菜单"；<code>break</code> 只跳出 switch，两个不一样，别混。</li>
+    <li>注意 <code>case 1</code> 执行完会自动回到循环开头，<strong>不需要写"返回菜单"的代码</strong>——这是循环结构白送的好处，也是为什么菜单必须放在循环里。</li>
+    <li><code>default</code> 兜住所有非法输入（输 9、输 -1）。<strong>有 default 才算完整的 switch</strong>，否则非法输入会被默默忽略。</li>
+  </ol>
+
+  <h3>第二块：读一个整数（本周最关键的设计）</h3>
+  <p>同样的需求有两个写法，区别很大。<strong>下面这两个按钮你各点一次，看看会发生什么。</strong></p>
+
+  <div class="btnrow">
+    <button class="act solid" onclick="demo('scanf')">用 scanf("%d") 读，输入 abc</button>
+    <button class="act" onclick="demo('fgets')">用 fgets + strtol 读，输入 abc</button>
+  </div>
+  <div class="term" id="termOut">点上面按钮，看程序实际的反应。</div>
+
+  <p>结果很清楚：<code>scanf("%d")</code> 遇到字母时<strong>不消耗这个字母</strong>，直接返回 0；下一轮循环再读，字母还在，又返回 0……于是屏幕疯狂刷屏，程序卡死。</p>
+
+  <p>本项目的做法是<strong>整行读进来，再自己解析</strong>：</p>
+<pre><code><span class="kw">static int</span> read_line(<span class="kw">char</span> *buf, <span class="kw">size_t</span> size)
+{
+    <span class="kw">size_t</span> len;
+
+    <span class="kw">if</span> (fgets(buf, (<span class="kw">int</span>)size, stdin) == NULL) <span class="kw">return</span> 0;  <span class="cm">/* 输入流结束 */</span>
+    len = strlen(buf);
+
+    <span class="kw">if</span> (len &gt; 0 &amp;&amp; buf[len - 1] != <span style="color:#A31515">'\n'</span>) {
+        <span class="cm">/* 没读到换行 = 这行超出缓冲，把剩下的吃掉，否则会污染下一次读 */</span>
+        <span class="kw">int</span> ch;
+        <span class="kw">while</span> ((ch = getchar()) != <span style="color:#A31515">'\n'</span> &amp;&amp; ch != EOF) { }
+        <span class="kw">return</span> -1;
+    }
+    <span class="kw">while</span> (len &gt; 0 &amp;&amp; (buf[len - 1] == <span style="color:#A31515">'\n'</span> || buf[len - 1] == <span style="color:#A31515">'\r'</span>))
+        buf[--len] = <span style="color:#A31515">'\0'</span>;
+    <span class="kw">return</span> 1;
+}</code></pre>
+
+  <ol class="notes">
+    <li><code>fgets</code> 一次读一整行，<strong>不管内容是什么</strong>。输 abc 它就把 "abc" 读走，缓冲区干净了，下一轮不会有残留。</li>
+    <li>返回值分三种：<code>0</code> 表示输入流结束（比如文件读完、Ctrl+Z），<code>-1</code> 表示这行太长，<code>1</code> 表示正常读到一行。<strong>分清楚这三种，程序才不会乱</strong>。</li>
+    <li>那个 <code>while ((ch = getchar()) != '\n')</code> 是"清道夫"：一行超过 512 字符时，剩下的字符必须丢掉，否则下次读到的就是上一行的尾巴，表现为"程序自己跳过了输入"。</li>
+    <li>最后把结尾的换行符去掉，否则后面判断"是不是空行"会出错。</li>
+  </ol>
+
+  <div class="callout ok">
+    <b>这条经验可以直接背下来</b>
+    在 C 里读用户输入，<strong>永远不要用 <code>scanf("%d")</code> 读菜单选项</strong>。用 <code>fgets</code> 读整行 + <code>strtol</code> 转数字，能一次性干掉"死循环"和"缓冲区残留"两个经典 bug。
+  </div>
+
+  <h3>第三块：阶数校验 —— 为什么不能写死 2、3、4</h3>
+<pre><code><span class="kw">static int</span> input_order(<span class="kw">int</span> *n)
+{
+    <span class="kw">for</span> (;;) {
+        <span class="kw">int</span> st;
+
+        printf(<span style="color:#A31515">"请输入矩阵阶数（%d-%d）："</span>, MIN_N, MAX_N);
+        st = read_int_line(n);
+
+        <span class="kw">if</span> (st &lt; 0) <span class="kw">return</span> 0;                  <span class="cm">/* 输入断了，回菜单 */</span>
+        <span class="kw">if</span> (st == 0) { printf(<span style="color:#A31515">"阶数必须是整数…"</span>); <span class="kw">continue</span>; }
+
+        <span class="kw">if</span> (*n &lt; MIN_N || *n &gt; MAX_N) {
+            printf(<span style="color:#A31515">"阶数须为 %d-%d，请重新输入。\n"</span>, MIN_N, MAX_N);
+            <span class="kw">continue</span>;                        <span class="cm">/* 不返回，继续问阶数 */</span>
+        }
+        <span class="kw">return</span> 1;
+    }
+}</code></pre>
+
+  <ol class="notes">
+    <li>这是个"问到对为止"的小循环。<strong>注意它和菜单循环的区别</strong>：这里输错了不返回菜单，而是接着问阶数——因为用户只是手滑，不该把前面输的全废掉。</li>
+    <li><code>MIN_N</code>、<code>MAX_N</code> 是两个宏，改一处就改全局。如果到处写 <code>2</code> 和 <code>10</code>，将来想支持 20 阶就得改几十处，必漏。</li>
+    <li>用 <code>int *n</code> 传指针，是为了让函数<strong>把结果带回给调用者</strong>。C 里没有"返回多个值"，传指针是最常见的办法。</li>
+  </ol>
+
+  <h3>第四块：读矩阵 —— 为什么按行读，还要数个数</h3>
+<pre><code><span class="kw">static int</span> input_matrix(Matrix m, <span class="kw">int</span> n, <span class="kw">const char</span> *name)
+{
+    <span class="kw">char</span> buf[LINE_LEN];
+    <span class="kw">int</span> row;
+
+    printf(<span style="color:#A31515">"请输入矩阵 %s（共 %d 行，每行 %d 个整数，空格分隔）：\n"</span>, name, n, n);
+
+    <span class="kw">for</span> (row = 0; row &lt; n; row++) {
+        <span class="kw">for</span> (;;) {                                  <span class="cm">/* 这一行错了就重输这一行 */</span>
+            <span class="kw">int</span> st = read_line(buf, <span class="kw">sizeof</span> buf);
+
+            <span class="kw">if</span> (st == 0) { printf(<span style="color:#A31515">"输入结束，返回主菜单。\n"</span>); <span class="kw">return</span> 0; }
+
+            <span class="kw">if</span> (st &lt; 0 || is_blank(buf) || !parse_int_row(buf, m[row], n)) {
+                printf(<span style="color:#A31515">"  这一行需要 %d 个整数，请重新输入第 %d 行。\n"</span>, n, row + 1);
+                <span class="kw">continue</span>;
+            }
+            <span class="kw">break</span>;
+        }
+    }
+    <span class="kw">return</span> 1;
+}</code></pre>
+
+  <ol class="notes">
+    <li>外层 <code>for</code> 按行走，内层 <code>for</code> 负责"这一行不对就一直问"。内层退出只有一个条件：这一行合法了。</li>
+    <li><code>parse_int_row(buf, m[row], n)</code> 干的事：把这一行拆成恰好 n 个整数，<strong>多一个少一个都返回失败</strong>。这就是为什么输 <code>1 2 3</code>（2 阶）会被拦下来。</li>
+    <li><code>m[row]</code> 本身就是一个长度为 <code>MAX_N</code> 的数组，所以能直接当"这一行的目标"传进去。</li>
+    <li>这个函数返回 0 的地方只有一处，就是输入流断了。此时必须<strong>立刻回菜单</strong>，不能硬着头皮继续读，否则会读到垃圾数据。</li>
+  </ol>
+
+  <h3>第五块：本周为什么"算不出来"</h3>
+  <p>三个运算入口都指向同一个函数 <code>run_binary</code>，它做的事是：读阶数 → 读 A → 读 B → 把 A 和 B 原样打印出来 → 提示"下周接入"。</p>
+<pre><code><span class="kw">static void</span> run_binary(<span class="kw">const char</span> *op_name)
+{
+    <span class="kw">int</span> n;
+    Matrix a, b;
+
+    <span class="kw">if</span> (!input_order(&amp;n))        <span class="kw">return</span>;   <span class="cm">/* 阶数没读到，回菜单 */</span>
+    <span class="kw">if</span> (!input_matrix(a, n, <span style="color:#A31515">"A"</span>)) <span class="kw">return</span>;
+    <span class="kw">if</span> (!input_matrix(b, n, <span style="color:#A31515">"B"</span>)) <span class="kw">return</span>;
+
+    print_matrix(a, n, <span style="color:#A31515">"A"</span>);
+    print_matrix(b, n, <span style="color:#A31515">"B"</span>);
+
+    printf(<span style="color:#A31515">"\n【占位】%s 的计算逻辑将在第 2 周接入。\n"</span>, op_name);
+}</code></pre>
+  <p>之所以先回显 A、B，是为了证明<strong>"读进来的是对的"</strong>。如果回显都是乱的，那下周写算法也是白写。</p>
+
+  <h4>下周要在这里加的东西</h4>
+  <p>加法，就是把对应位置加起来，两层循环：</p>
+<pre><code><span class="kw">for</span> (i = 0; i &lt; n; i++)
+    <span class="kw">for</span> (j = 0; j &lt; n; j++)
+        c[i][j] = a[i][j] + b[i][j];</code></pre>
+  <p>乘法，三重循环，<strong>行乘列</strong>：</p>
+<pre><code><span class="kw">for</span> (i = 0; i &lt; n; i++)
+    <span class="kw">for</span> (j = 0; j &lt; n; j++) {
+        c[i][j] = 0;                        <span class="cm">/* 先清零，再累加 */</span>
+        <span class="kw">for</span> (k = 0; k &lt; n; k++)
+            c[i][j] += a[i][k] * b[k][j];
+    }</code></pre>
+  <div class="callout warn">
+    <b>乘法有两个必错点</b>
+    ① <code>c[i][j]</code> 必须先清零，否则会加到一个未初始化的垃圾值上；
+    ② 内层是 <code>a[i][k] * b[k][j]</code>，<strong>中间那个下标两边都是 k</strong>。写成 <code>b[j][k]</code> 就变成另一个运算了，且 2 阶时可能碰巧对，3 阶立刻错。
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2><span class="num">6</span>两个坑，本周已经堵上了</h2>
+  <p class="lead">申请书里你自己写的两个风险，正好也是 C 语言初学者最常翻车的两处。这周的代码里已经处理掉了。</p>
+
+  <h3>坑一：输入缓冲区残留</h3>
+  <p><strong>现象：</strong>输入完之后，下一次读取"自动跳过"了，或者读到了上次没读完的字符。</p>
+  <p><strong>原因：</strong>键盘输入先进缓冲区。如果只用 <code>scanf("%d")</code> 读了一个数字，后面那个回车还留在缓冲区里，下一次读字符就立刻读到了这个回车。</p>
+  <p><strong>本周的处理：</strong>所有输入统一走 <code>fgets</code> 读整行，再把整行解析掉。<strong>一次读一整行，缓冲区永远是干净的。</strong></p>
+
+  <h3>坑二：数组越界</h3>
+  <p><strong>现象：</strong>程序有时正常、有时莫名崩溃，或者 A 的值莫名变了。</p>
+  <p><strong>原因：</strong>数组开的是 <code>int m[10][10]</code>，如果循环写成 <code>i &lt;= n</code>（多了一个等号），n=10 时就会访问 <code>m[10][*]</code>——第 11 行，不存在，踩到别的变量上。</p>
+  <p><strong>本周的处理：</strong>把所有规模都交给 <code>n</code> 控制，循环一律 <code>i &lt; n</code>；数组上界用宏 <code>MAX_N</code>；阶数校验把 <code>n</code> 锁死在 2—10，从源头上保证不会越界。</p>
+
+  <div class="callout">
+    <b>自查口诀（写循环前默念一遍）</b>
+    下标从 <strong>0</strong> 开始，到 <strong>n-1</strong> 结束 → 所以写 <code>i &lt; n</code>，永远不写 <code>i &lt;= n</code>。
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <h2><span class="num">7</span>测试到底怎么"对拍"</h2>
+  <p class="lead">很多人以为测试就是"跑一下看着对"。不是。对拍是<strong>拿两个独立来源的答案互相比</strong>。</p>
+
+  <h3>为什么先有答案，后有程序</h3>
+  <p>假设你先写程序，再让它输出，然后把输出抄进"标准答案"那一列——那这张表永远全对，测试毫无意义。这叫自己批自己的卷子。</p>
+  <p>正确顺序是：<strong>人先算出答案（手算或用 Python 交叉验证），程序后写，写完再比对。</strong></p>
+
+  <div class="card">
+    <h4 style="margin-top:0">手算一遍：2 阶乘法</h4>
+    <p>A = <code>[1 2; 3 4]</code>，B = <code>[5 6; 7 8]</code>，求 A×B。</p>
+    <p>规则是<strong>行乘列</strong>：结果的第 i 行第 j 列 = A 的第 i 行 与 B 的第 j 列 逐个相乘再相加。</p>
+    <table style="max-width:560px">
+      <thead><tr><th>位置</th><th>算式</th><th>结果</th></tr></thead>
+      <tbody>
+        <tr><td>左上 (1,1)</td><td>1×5 + 2×7</td><td>5 + 14 = 19</td></tr>
+        <tr><td>右上 (1,2)</td><td>1×6 + 2×8</td><td>6 + 16 = 22</td></tr>
+        <tr><td>左下 (2,1)</td><td>3×5 + 4×7</td><td>15 + 28 = 43</td></tr>
+        <tr><td>右下 (2,2)</td><td>3×6 + 4×8</td><td>18 + 32 = 50</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-bottom:0">所以标准答案是 <code>[19 22; 43 50]</code>。用 Python 一行可以核：<code>np.array([[1,2],[3,4]]) @ np.array([[5,6],[7,8]])</code>，输出一样就放心了。</p>
+  </div>
+
+  <h3>30 组怎么分</h3>
+  <table>
+    <thead><tr><th>类型</th><th>组数</th><th>阶数覆盖</th><th>特别要测的</th></tr></thead>
+    <tbody>
+      <tr><td>加法</td><td>10</td><td>2、3、4、5、6、8、10</td><td>零矩阵、含负数</td></tr>
+      <tr><td>减法</td><td>10</td><td>同上</td><td>结果为全零、结果为负</td></tr>
+      <tr><td>乘法</td><td>10</td><td>同上</td><td>单位矩阵、对角阵、含零元素</td></tr>
+    </tbody>
+  </table>
+  <p>为什么特意放"单位矩阵"和"零矩阵"？因为这两种情况下答案有明确的规律（乘单位矩阵不变、加零矩阵不变）。<strong>如果程序连这两种都算错，说明是根本性的错误</strong>，不用等 30 组跑完就能定位。</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <h2><span class="num">8</span>对着流程图认代码</h2>
+  <p class="lead">图和代码是一一对应的。学会对着图找代码，以后 debug 就是"图上一处、代码一段"。</p>
+
+  <table>
+    <thead><tr><th style="width:34%">图上的框</th><th style="width:32%">对应的代码</th><th>怎么验证它在工作</th></tr></thead>
+    <tbody>
+      <tr><td>显示主菜单</td><td><code>show_menu()</code></td><td>运行时看到那个方框菜单</td></tr>
+      <tr><td>读入菜单选择</td><td><code>read_int_line(&amp;choice)</code></td><td>输 9，应当提示有误</td></tr>
+      <tr><td>选择 = 0 ？</td><td><code>case 0: return 0;</code></td><td>输 0，程序结束</td></tr>
+      <tr><td>选择合法吗？</td><td><code>default:</code> 分支</td><td>输 abc，应当提示有误且不卡死</td></tr>
+      <tr><td>输入阶数 n</td><td><code>input_order(&amp;n)</code></td><td>输 1 或 11，应当要求重输</td></tr>
+      <tr><td>2 ≤ n ≤ 10 ？</td><td><code>if (*n &lt; MIN_N || *n &gt; MAX_N)</code></td><td>输 10 应当通过，输 11 应当被拒</td></tr>
+      <tr><td>输入矩阵 A / B</td><td><code>input_matrix(a, n, "A")</code></td><td>2 阶时输 3 个数，应当要求重输该行</td></tr>
+      <tr><td>执行运算</td><td><code>run_binary()</code> 里的占位</td><td>目前只回显，不算</td></tr>
+      <tr><td>回到菜单（那条回环箭头）</td><td><code>for (;;)</code> 的循环头</td><td>做完一次运算后，菜单再次出现</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <b>一个实用的 debug 习惯</b>
+    程序行为不对时，先问自己"这是图上的哪一步出了问题"，然后只盯那一个函数。<strong>不要从头读代码</strong>，300 行读一遍二十分钟，定位问题三十秒。
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <h2><span class="num">9</span>自测四题</h2>
+  <p class="lead">不看上面，直接答。答对三题以上，这周的内容就算真懂了。</p>
+
+  <div class="quiz" data-answer="1" data-fb="对。C99 虽然支持变长数组，但 Dev-C++ 默认的旧标准不一定实现；固定 MAX_N 更稳，而且 10 阶以内浪费的内存也不多。">
+    <div class="q">1. 程序里为什么用 <code>int m[10][10]</code>，而不是 <code>int m[n][n]</code>？</div>
+    <button class="opt" data-i="0">A. 因为 C 语言不支持变量做数组长度</button>
+    <button class="opt" data-i="1">B. 变长数组在老编译器（如 Dev-C++ 默认设置）上可能编不过，固定上界最稳</button>
+    <button class="opt" data-i="2">C. 因为 10 阶以内的矩阵用不到那么多内存</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-answer="2" data-fb="对。关键是 fgets 把整行读走了，缓冲区是空的，下一轮能重新正常读，所以不会像 scanf 那样原地打转。">
+    <div class="q">2. 菜单里输入 <code>abc</code>，程序提示"输入有误"后回到菜单，为什么不会卡死？</div>
+    <button class="opt" data-i="0">A. 因为程序检测到错误就跳出了循环</button>
+    <button class="opt" data-i="1">B. 因为 <code>strtol</code> 会自动删掉非法字符</button>
+    <button class="opt" data-i="2">C. 因为 <code>fgets</code> 已经把整行读走了，缓冲区空了，下一轮能重新正常读</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-answer="0" data-fb="对。parse_int_row 要求恰好 n 个整数，多一个就判非法，所以 3 不会被当成下一行，也不会越界。">
+    <div class="q">3. 2 阶矩阵时输入 <code>1 2 3</code>，程序会怎么处理？</div>
+    <button class="opt" data-i="0">A. 判为非法，要求重输这一行，不会把 3 当成下一行</button>
+    <button class="opt" data-i="1">B. 只取前两个数 1 和 2，忽略 3</button>
+    <button class="opt" data-i="2">C. 崩溃，因为数组越界</button>
+    <div class="fb"></div>
+  </div>
+
+  <div class="quiz" data-answer="1" data-fb="对。用程序输出当答案，等于自己批自己卷子，这张表永远全对，测试就白做了。">
+    <div class="q">4. 为什么测试用例的标准答案要由人先算好，而不是等程序跑出来再填？</div>
+    <button class="opt" data-i="0">A. 因为程序还没写出来，没得填</button>
+    <button class="opt" data-i="1">B. 因为用程序输出当答案，等于自己批自己卷子，测试就失去意义了</button>
+    <button class="opt" data-i="2">C. 因为手算比程序快</button>
+    <div class="fb"></div>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <h2><span class="num">10</span>下周（12.07—12.13）做什么</h2>
+  <p class="lead">本周的三件事做完，下周就是往里填算法了。</p>
+
+  <div class="card">
+    <ol style="margin:0">
+      <li><strong>写加法、减法</strong>，接进 <code>run_binary</code>，然后马上跑魏子旭的前几组用例</li>
+      <li><strong>开始写乘法</strong>三重循环，先不管快慢，先要算对</li>
+      <li><strong>txt 文件导入原型</strong>：用 <code>fopen</code> + <code>fgets</code> 读一组固定格式的数据，先跑通一组</li>
+      <li><strong>第一次知识点分享</strong>：二维数组，10—15 分钟，按认领顺序</li>
+      <li><strong>第 2 期周会与周报</strong>，更新里程碑</li>
+    </ol>
+  </div>
+
+  <h3>现在还没做的（别忘）</h3>
+  <ul>
+    <li>建 GitHub / Gitee 私有仓库，把代码推上去 —— 仓库地址要填进周报</li>
+    <li>周二开启动会，纪要留档</li>
+    <li>周三找陈锐老师，把"进度口径"和"技术路线"问清楚</li>
+  </ul>
+
+  <div class="callout warn">
+    <b>关于编译器的一个现实问题</b>
+    如果你的电脑用户名是中文（比如 <code>C:\Users\一户春\</code>），MinGW 装在这个路径下时，链接器可能报一堆"cannot find -lmingw32"。<strong>这不是代码写错了。</strong>两个办法：用 Dev-C++ 自带的编译器（它装在自己目录），或者把 MinGW 重装到 <code>C:\mingw64</code> 这种纯英文路径。
+  </div>
+
+  <details>
+    <summary>常见问题：编译通过了，但运行窗口一闪就没了？</summary>
+    <p>双击 exe 运行、程序结束后窗口会立刻关闭。这不是 bug。用命令行运行（先 cd 到 exe 所在目录，再输入 <code>matrix.exe</code>），或者在最后加一句 <code>getchar();</code> 等你按回车。</p>
+  </details>
+
+  <details>
+    <summary>常见问题：中文在控制台显示成乱码？</summary>
+    <p>源码是 UTF-8，但 Windows 控制台默认是 GBK。运行前执行 <code>chcp 65001</code> 切到 UTF-8 即可。Dev-C++ 里记得把文件编码设为 UTF-8。</p>
+  </details>
+
+  <details>
+    <summary>常见问题：为什么三个运算都调用同一个 run_binary，不各写一个？</summary>
+    <p>因为三个运算的前半段完全一样：读阶数、读 A、读 B、回显。只有中间那一小段计算不同。把公共部分抽出来，将来改输入流程只改一处。<strong>这叫"消除重复"，是写代码最基本的手艺。</strong></p>
+  </details>
+</section>
+
+<div class="footer">
+  北京邮电大学 2026 年雏雁计划 · 基于 C 语言的动态矩阵运算验证系统 · 第 1 周讲解<br>
+  配合《第 1 期周报》《需求规格说明 v1》《整体流程图》《测试用例台账》一起看
+</div>
+
+</div>
+
+<script>
+/* ---- scanf / fgets 对比演示 ---- */
+var DEMO = {
+  scanf: [
+    {t:'> 请输入选择：', c:''},
+    {t:'abc', c:'in'},
+    {t:'', c:''},
+    {t:'【scanf 内部的真实情况】', c:'err'},
+    {t:'遇到字母 a，读不到整数 → 返回 0，且 a 仍留在缓冲区', c:'err'},
+    {t:'循环没有判断返回值 → 再次调用 scanf', c:'err'},
+    {t:'还是读到 a → 又返回 0 → 再调用 ……', c:'err'},
+    {t:'屏幕上疯狂重复同一行，程序卡死（死循环）', c:'err'}
+  ],
+  fgets: [
+    {t:'> 请输入选择：', c:''},
+    {t:'abc', c:'in'},
+    {t:'', c:''},
+    {t:'【fgets 的做法】', c:'ok'},
+    {t:'fgets 把整行 "abc\\n" 读走，缓冲区已清空', c:'ok'},
+    {t:'strtol 解析 "abc" 失败 → 函数返回 0，表示“不是数字”', c:'ok'},
+    {t:'主循环看到 0 → 提示“输入有误” → continue', c:'ok'},
+    {t:'重新显示菜单，等你再输一次（程序正常）', c:'ok'}
+  ]
+};
+
+function demo(kind){
+  var box = document.getElementById('termOut');
+  box.textContent = '';
+  var lines = DEMO[kind], i = 0;
+  var timer = setInterval(function(){
+    if (i >= lines.length) { clearInterval(timer); return; }
+    var L = lines[i++];
+    var span = document.createElement('div');
+    if (L.c) span.className = L.c;
+    span.textContent = L.t;
+    box.appendChild(span);
+  }, 260);
+}
+
+/* ---- 测验 ---- */
+document.querySelectorAll('.quiz').forEach(function(q){
+  var answer = parseInt(q.getAttribute('data-answer'), 10);
+  var fb = q.querySelector('.fb');
+  var tips = [
+    '不对。C99 是支持变长数组的，问题在于老编译器不一定实现，固定上界更保险。',
+    '对。fgets 读走整行，缓冲区干净，下一轮从零开始，所以不会死循环。',
+    '也不完全对。strtol 只是解析失败返回 0，脏字符是 fgets 读走的。',
+    '对。程序输出当答案，等于自己批自己卷子，测试就没有意义了。'
+  ];
+  q.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var i = parseInt(btn.getAttribute('data-i'), 10);
+      q.querySelectorAll('.opt').forEach(function(b){ b.classList.remove('right','wrong'); });
+      if (i === answer) {
+        btn.classList.add('right');
+        fb.textContent = '✓ ' + (q.getAttribute('data-fb') || '答对了。');
+      } else {
+        btn.classList.add('wrong');
+        fb.textContent = '✗ 不对。回到第 5、6 节，对照一下 fgets 与 strtol 各自负责什么，再想一次。';
+      }
+      fb.classList.add('show');
+    });
+  });
+});
+</script>
+</body>
+</html>
